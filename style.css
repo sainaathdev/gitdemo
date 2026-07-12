@@ -6,30 +6,30 @@
     --bg-card: #131520;
     --bg-card-hover: #1c1e2e;
     --bg-nav: rgba(15, 17, 26, 0.75);
-    
+
     --text-main: #f3f4f6;
     --text-muted: #9ca3af;
     --text-dim: #6b7280;
-    
+
     --accent-color: #6366f1;
     --accent-glow: rgba(99, 102, 241, 0.5);
     --accent-gradient: linear-gradient(135deg, #6366f1 0%, #a855f7 100%);
     --accent-gradient-hover: linear-gradient(135deg, #4f46e5 0%, #9333ea 100%);
-    
+
     --danger-color: #ef4444;
     --danger-gradient: linear-gradient(135deg, #ef4444 0%, #f43f5e 100%);
-    
+
     --star-color: #f59e0b;
     --border-color: rgba(255, 255, 255, 0.08);
     --border-hover: rgba(99, 102, 241, 0.3);
-    
+
     --transition-smooth: all 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
     --transition-fast: all 0.2s ease;
-    
+
     --shadow-md: 0 4px 20px -2px rgba(0, 0, 0, 0.5);
     --shadow-lg: 0 10px 30px -5px rgba(0, 0, 0, 0.7);
     --shadow-glow: 0 0 20px rgba(99, 102, 241, 0.25);
-    
+
     --radius-sm: 8px;
     --radius-md: 12px;
     --radius-lg: 20px;
@@ -87,7 +87,7 @@ button {
 
 .badge {
     background: var(--accent-gradient);
-    color: white;
+    color: blue;
     font-size: 0.75rem;
     font-weight: 700;
     padding: 2px 8px;
@@ -250,7 +250,8 @@ button {
     position: relative;
     width: 100%;
     min-height: 80vh;
-    padding-top: 80px; /* offset navbar */
+    padding-top: 80px;
+    /* offset navbar */
     display: flex;
     align-items: center;
     background-size: cover;
@@ -265,7 +266,7 @@ button {
     width: 100%;
     height: 100%;
     background: linear-gradient(to right, rgba(9, 10, 15, 0.95) 30%, rgba(9, 10, 15, 0.7) 60%, rgba(9, 10, 15, 0.25) 100%),
-                linear-gradient(to top, rgba(9, 10, 15, 1) 0%, rgba(9, 10, 15, 0) 50%, rgba(9, 10, 15, 0.7) 100%);
+        linear-gradient(to top, rgba(9, 10, 15, 1) 0%, rgba(9, 10, 15, 0) 50%, rgba(9, 10, 15, 0.7) 100%);
     z-index: 1;
 }
 
@@ -438,12 +439,12 @@ button {
 }
 
 /* Active Genre Styles mapped from Checked inputs */
-#genre-all:checked ~ .content-wrapper #label-all,
-#genre-scifi:checked ~ .content-wrapper #label-scifi,
-#genre-action:checked ~ .content-wrapper #label-action,
-#genre-drama:checked ~ .content-wrapper #label-drama,
-#genre-thriller:checked ~ .content-wrapper #label-thriller,
-#genre-anime:checked ~ .content-wrapper #label-anime {
+#genre-all:checked~.content-wrapper #label-all,
+#genre-scifi:checked~.content-wrapper #label-scifi,
+#genre-action:checked~.content-wrapper #label-action,
+#genre-drama:checked~.content-wrapper #label-drama,
+#genre-thriller:checked~.content-wrapper #label-thriller,
+#genre-anime:checked~.content-wrapper #label-anime {
     background: var(--accent-gradient);
     color: white;
     border-color: transparent;
@@ -492,7 +493,8 @@ button {
 
 .card-img-wrap {
     position: relative;
-    padding-top: 145%; /* Cinematic aspect ratio */
+    padding-top: 145%;
+    /* Cinematic aspect ratio */
     overflow: hidden;
 }
 
@@ -617,28 +619,28 @@ button {
 /* ==========================================
    PURE CSS GENRE FILTER SELECTION
    ========================================== */
-#genre-scifi:checked ~ .content-wrapper #all-movies-grid .movie-card:not(.scifi),
-#genre-scifi:checked ~ .content-wrapper #trending-grid .movie-card:not(.scifi) {
+#genre-scifi:checked~.content-wrapper #all-movies-grid .movie-card:not(.scifi),
+#genre-scifi:checked~.content-wrapper #trending-grid .movie-card:not(.scifi) {
     display: none !important;
 }
 
-#genre-action:checked ~ .content-wrapper #all-movies-grid .movie-card:not(.action),
-#genre-action:checked ~ .content-wrapper #trending-grid .movie-card:not(.action) {
+#genre-action:checked~.content-wrapper #all-movies-grid .movie-card:not(.action),
+#genre-action:checked~.content-wrapper #trending-grid .movie-card:not(.action) {
     display: none !important;
 }
 
-#genre-drama:checked ~ .content-wrapper #all-movies-grid .movie-card:not(.drama),
-#genre-drama:checked ~ .content-wrapper #trending-grid .movie-card:not(.drama) {
+#genre-drama:checked~.content-wrapper #all-movies-grid .movie-card:not(.drama),
+#genre-drama:checked~.content-wrapper #trending-grid .movie-card:not(.drama) {
     display: none !important;
 }
 
-#genre-thriller:checked ~ .content-wrapper #all-movies-grid .movie-card:not(.thriller),
-#genre-thriller:checked ~ .content-wrapper #trending-grid .movie-card:not(.thriller) {
+#genre-thriller:checked~.content-wrapper #all-movies-grid .movie-card:not(.thriller),
+#genre-thriller:checked~.content-wrapper #trending-grid .movie-card:not(.thriller) {
     display: none !important;
 }
 
-#genre-anime:checked ~ .content-wrapper #all-movies-grid .movie-card:not(.anime),
-#genre-anime:checked ~ .content-wrapper #trending-grid .movie-card:not(.anime) {
+#genre-anime:checked~.content-wrapper #all-movies-grid .movie-card:not(.anime),
+#genre-anime:checked~.content-wrapper #trending-grid .movie-card:not(.anime) {
     display: none !important;
 }
 
@@ -661,26 +663,27 @@ body {
 .bookmark-state-icon::before {
     content: "\f02e";
     font-family: "Font Awesome 6 Free";
-    font-weight: 400; /* Regular bookmark outline */
+    font-weight: 400;
+    /* Regular bookmark outline */
 }
 
 /* Set solid bookmark state when checkbox is checked */
-#watch-interstellar:checked ~ .content-wrapper #card-watch-icon-interstellar,
-#watch-interstellar:checked ~ .content-wrapper #card-watch-icon-interstellar-grid,
-#watch-dark-knight:checked ~ .content-wrapper #card-watch-icon-dark-knight,
-#watch-dark-knight:checked ~ .content-wrapper #card-watch-icon-dark-knight-grid,
-#watch-inception:checked ~ .content-wrapper #card-watch-icon-inception,
-#watch-inception:checked ~ .content-wrapper #card-watch-icon-inception-grid,
-#watch-spirited-away:checked ~ .content-wrapper #card-watch-icon-spirited-away,
-#watch-spirited-away:checked ~ .content-wrapper #card-watch-icon-spirited-away-grid,
-#watch-parasite:checked ~ .content-wrapper #card-watch-icon-parasite,
-#watch-parasite:checked ~ .content-wrapper #card-watch-icon-parasite-grid,
-#watch-dune-two:checked ~ .content-wrapper #card-watch-icon-dune-two,
-#watch-dune-two:checked ~ .content-wrapper #card-watch-icon-dune-two-grid,
-#watch-spider-verse:checked ~ .content-wrapper #card-watch-icon-spider-verse,
-#watch-spider-verse:checked ~ .content-wrapper #card-watch-icon-spider-verse-grid,
-#watch-whiplash:checked ~ .content-wrapper #card-watch-icon-whiplash,
-#watch-whiplash:checked ~ .content-wrapper #card-watch-icon-whiplash-grid {
+#watch-interstellar:checked~.content-wrapper #card-watch-icon-interstellar,
+#watch-interstellar:checked~.content-wrapper #card-watch-icon-interstellar-grid,
+#watch-dark-knight:checked~.content-wrapper #card-watch-icon-dark-knight,
+#watch-dark-knight:checked~.content-wrapper #card-watch-icon-dark-knight-grid,
+#watch-inception:checked~.content-wrapper #card-watch-icon-inception,
+#watch-inception:checked~.content-wrapper #card-watch-icon-inception-grid,
+#watch-spirited-away:checked~.content-wrapper #card-watch-icon-spirited-away,
+#watch-spirited-away:checked~.content-wrapper #card-watch-icon-spirited-away-grid,
+#watch-parasite:checked~.content-wrapper #card-watch-icon-parasite,
+#watch-parasite:checked~.content-wrapper #card-watch-icon-parasite-grid,
+#watch-dune-two:checked~.content-wrapper #card-watch-icon-dune-two,
+#watch-dune-two:checked~.content-wrapper #card-watch-icon-dune-two-grid,
+#watch-spider-verse:checked~.content-wrapper #card-watch-icon-spider-verse,
+#watch-spider-verse:checked~.content-wrapper #card-watch-icon-spider-verse-grid,
+#watch-whiplash:checked~.content-wrapper #card-watch-icon-whiplash,
+#watch-whiplash:checked~.content-wrapper #card-watch-icon-whiplash-grid {
     font-weight: 900 !important;
     color: var(--accent-color) !important;
 }
@@ -698,26 +701,26 @@ body {
 }
 
 /* Render watchlist card if matching checkbox is checked */
-#watch-interstellar:checked ~ .content-wrapper #watchlist-grid .watchlist-card-interstellar,
-#watch-dark-knight:checked ~ .content-wrapper #watchlist-grid .watchlist-card-dark-knight,
-#watch-inception:checked ~ .content-wrapper #watchlist-grid .watchlist-card-inception,
-#watch-spirited-away:checked ~ .content-wrapper #watchlist-grid .watchlist-card-spirited-away,
-#watch-parasite:checked ~ .content-wrapper #watchlist-grid .watchlist-card-parasite,
-#watch-dune-two:checked ~ .content-wrapper #watchlist-grid .watchlist-card-dune-two,
-#watch-spider-verse:checked ~ .content-wrapper #watchlist-grid .watchlist-card-spider-verse,
-#watch-whiplash:checked ~ .content-wrapper #watchlist-grid .watchlist-card-whiplash {
+#watch-interstellar:checked~.content-wrapper #watchlist-grid .watchlist-card-interstellar,
+#watch-dark-knight:checked~.content-wrapper #watchlist-grid .watchlist-card-dark-knight,
+#watch-inception:checked~.content-wrapper #watchlist-grid .watchlist-card-inception,
+#watch-spirited-away:checked~.content-wrapper #watchlist-grid .watchlist-card-spirited-away,
+#watch-parasite:checked~.content-wrapper #watchlist-grid .watchlist-card-parasite,
+#watch-dune-two:checked~.content-wrapper #watchlist-grid .watchlist-card-dune-two,
+#watch-spider-verse:checked~.content-wrapper #watchlist-grid .watchlist-card-spider-verse,
+#watch-whiplash:checked~.content-wrapper #watchlist-grid .watchlist-card-whiplash {
     display: flex !important;
 }
 
 /* Hide Watchlist empty placeholder if any movie is added */
-#watch-interstellar:checked ~ .content-wrapper #watchlist-empty-msg,
-#watch-dark-knight:checked ~ .content-wrapper #watchlist-empty-msg,
-#watch-inception:checked ~ .content-wrapper #watchlist-empty-msg,
-#watch-spirited-away:checked ~ .content-wrapper #watchlist-empty-msg,
-#watch-parasite:checked ~ .content-wrapper #watchlist-empty-msg,
-#watch-dune-two:checked ~ .content-wrapper #watchlist-empty-msg,
-#watch-spider-verse:checked ~ .content-wrapper #watchlist-empty-msg,
-#watch-whiplash:checked ~ .content-wrapper #watchlist-empty-msg {
+#watch-interstellar:checked~.content-wrapper #watchlist-empty-msg,
+#watch-dark-knight:checked~.content-wrapper #watchlist-empty-msg,
+#watch-inception:checked~.content-wrapper #watchlist-empty-msg,
+#watch-spirited-away:checked~.content-wrapper #watchlist-empty-msg,
+#watch-parasite:checked~.content-wrapper #watchlist-empty-msg,
+#watch-dune-two:checked~.content-wrapper #watchlist-empty-msg,
+#watch-spider-verse:checked~.content-wrapper #watchlist-empty-msg,
+#watch-whiplash:checked~.content-wrapper #watchlist-empty-msg {
     display: none !important;
 }
 
@@ -746,9 +749,20 @@ body {
 }
 
 @keyframes pulse {
-    0% { transform: scale(1); opacity: 0.7; }
-    50% { transform: scale(1.08); opacity: 1; }
-    100% { transform: scale(1); opacity: 0.7; }
+    0% {
+        transform: scale(1);
+        opacity: 0.7;
+    }
+
+    50% {
+        transform: scale(1.08);
+        opacity: 1;
+    }
+
+    100% {
+        transform: scale(1);
+        opacity: 0.7;
+    }
 }
 
 /* Hero watchlist buttons active styling */
@@ -760,17 +774,17 @@ body {
     display: none;
 }
 
-#watch-interstellar:checked ~ .content-wrapper #hero-watch-label {
+#watch-interstellar:checked~.content-wrapper #hero-watch-label {
     background: var(--accent-gradient) !important;
     border-color: transparent !important;
     box-shadow: var(--shadow-glow);
 }
 
-#watch-interstellar:checked ~ .content-wrapper #hero-watch-label .watch-text-add {
+#watch-interstellar:checked~.content-wrapper #hero-watch-label .watch-text-add {
     display: none;
 }
 
-#watch-interstellar:checked ~ .content-wrapper #hero-watch-label .watch-text-remove {
+#watch-interstellar:checked~.content-wrapper #hero-watch-label .watch-text-remove {
     display: inline-block;
 }
 
@@ -1011,38 +1025,38 @@ body {
     display: none;
 }
 
-#watch-interstellar:checked ~ #modal-interstellar #modal-watch-label-interstellar,
-#watch-dark-knight:checked ~ #modal-dark-knight #modal-watch-label-dark-knight,
-#watch-inception:checked ~ #modal-inception #modal-watch-label-inception,
-#watch-spirited-away:checked ~ #modal-spirited-away #modal-watch-label-spirited-away,
-#watch-parasite:checked ~ #modal-parasite #modal-watch-label-parasite,
-#watch-dune-two:checked ~ #modal-dune-two #modal-watch-label-dune-two,
-#watch-spider-verse:checked ~ #modal-spider-verse #modal-watch-label-spider-verse,
-#watch-whiplash:checked ~ #modal-whiplash #modal-watch-label-whiplash {
+#watch-interstellar:checked~#modal-interstellar #modal-watch-label-interstellar,
+#watch-dark-knight:checked~#modal-dark-knight #modal-watch-label-dark-knight,
+#watch-inception:checked~#modal-inception #modal-watch-label-inception,
+#watch-spirited-away:checked~#modal-spirited-away #modal-watch-label-spirited-away,
+#watch-parasite:checked~#modal-parasite #modal-watch-label-parasite,
+#watch-dune-two:checked~#modal-dune-two #modal-watch-label-dune-two,
+#watch-spider-verse:checked~#modal-spider-verse #modal-watch-label-spider-verse,
+#watch-whiplash:checked~#modal-whiplash #modal-watch-label-whiplash {
     background: var(--accent-gradient) !important;
     border-color: transparent !important;
     box-shadow: var(--shadow-glow);
 }
 
-#watch-interstellar:checked ~ #modal-interstellar #modal-watch-label-interstellar .watch-text-add,
-#watch-dark-knight:checked ~ #modal-dark-knight #modal-watch-label-dark-knight .watch-text-add,
-#watch-inception:checked ~ #modal-inception #modal-watch-label-inception .watch-text-add,
-#watch-spirited-away:checked ~ #modal-spirited-away #modal-watch-label-spirited-away .watch-text-add,
-#watch-parasite:checked ~ #modal-parasite #modal-watch-label-parasite .watch-text-add,
-#watch-dune-two:checked ~ #modal-dune-two #modal-watch-label-dune-two .watch-text-add,
-#watch-spider-verse:checked ~ #modal-spider-verse #modal-watch-label-spider-verse .watch-text-add,
-#watch-whiplash:checked ~ #modal-whiplash #modal-watch-label-whiplash .watch-text-add {
+#watch-interstellar:checked~#modal-interstellar #modal-watch-label-interstellar .watch-text-add,
+#watch-dark-knight:checked~#modal-dark-knight #modal-watch-label-dark-knight .watch-text-add,
+#watch-inception:checked~#modal-inception #modal-watch-label-inception .watch-text-add,
+#watch-spirited-away:checked~#modal-spirited-away #modal-watch-label-spirited-away .watch-text-add,
+#watch-parasite:checked~#modal-parasite #modal-watch-label-parasite .watch-text-add,
+#watch-dune-two:checked~#modal-dune-two #modal-watch-label-dune-two .watch-text-add,
+#watch-spider-verse:checked~#modal-spider-verse #modal-watch-label-spider-verse .watch-text-add,
+#watch-whiplash:checked~#modal-whiplash #modal-watch-label-whiplash .watch-text-add {
     display: none;
 }
 
-#watch-interstellar:checked ~ #modal-interstellar #modal-watch-label-interstellar .watch-text-remove,
-#watch-dark-knight:checked ~ #modal-dark-knight #modal-watch-label-dark-knight .watch-text-remove,
-#watch-inception:checked ~ #modal-inception #modal-watch-label-inception .watch-text-remove,
-#watch-spirited-away:checked ~ #modal-spirited-away #modal-watch-label-spirited-away .watch-text-remove,
-#watch-parasite:checked ~ #modal-parasite #modal-watch-label-parasite .watch-text-remove,
-#watch-dune-two:checked ~ #modal-dune-two #modal-watch-label-dune-two .watch-text-remove,
-#watch-spider-verse:checked ~ #modal-spider-verse #modal-watch-label-spider-verse .watch-text-remove,
-#watch-whiplash:checked ~ #modal-whiplash #modal-watch-label-whiplash .watch-text-remove {
+#watch-interstellar:checked~#modal-interstellar #modal-watch-label-interstellar .watch-text-remove,
+#watch-dark-knight:checked~#modal-dark-knight #modal-watch-label-dark-knight .watch-text-remove,
+#watch-inception:checked~#modal-inception #modal-watch-label-inception .watch-text-remove,
+#watch-spirited-away:checked~#modal-spirited-away #modal-watch-label-spirited-away .watch-text-remove,
+#watch-parasite:checked~#modal-parasite #modal-watch-label-parasite .watch-text-remove,
+#watch-dune-two:checked~#modal-dune-two #modal-watch-label-dune-two .watch-text-remove,
+#watch-spider-verse:checked~#modal-spider-verse #modal-watch-label-spider-verse .watch-text-remove,
+#watch-whiplash:checked~#modal-whiplash #modal-watch-label-whiplash .watch-text-remove {
     display: inline-block;
 }
 
@@ -1060,7 +1074,8 @@ body {
 .video-container {
     position: relative;
     width: 100%;
-    padding-top: 56.25%; /* 16:9 aspect ratio */
+    padding-top: 56.25%;
+    /* 16:9 aspect ratio */
 }
 
 .video-container iframe {
@@ -1163,12 +1178,12 @@ body {
     .hero-title {
         font-size: 3rem;
     }
-    
+
     .modal-details-grid {
         grid-template-columns: 240px 1fr;
         gap: 2rem;
     }
-    
+
     .modal-title {
         font-size: 2.2rem;
     }
@@ -1178,59 +1193,59 @@ body {
     .nav-menu {
         display: none;
     }
-    
+
     .search-box {
         width: 150px;
     }
-    
+
     .hero {
         min-height: 60vh;
     }
-    
+
     .hero-content {
         padding: 3rem 1.5rem;
     }
-    
+
     .hero-title {
         font-size: 2.5rem;
     }
-    
+
     .hero-description {
         font-size: 1rem;
     }
-    
+
     .movies-grid {
         grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
         gap: 1.25rem;
     }
-    
+
     .modal-details-grid {
         grid-template-columns: 1fr;
         gap: 2rem;
         margin-top: -120px;
         padding: 0 1.5rem 2rem 1.5rem;
     }
-    
+
     .modal-poster-col {
         align-items: center;
     }
-    
+
     .modal-poster {
         max-width: 220px;
     }
-    
+
     .modal-header-bg {
         height: 250px;
     }
-    
+
     .modal-actions {
         flex-direction: column;
     }
-    
+
     .modal-title {
         font-size: 1.8rem;
     }
-    
+
     .footer {
         padding: 3rem 1rem 2rem 1rem;
     }
@@ -1240,29 +1255,29 @@ body {
     .nav-container {
         padding: 0.8rem 1rem;
     }
-    
+
     .nav-logo {
         font-size: 1.5rem;
     }
-    
+
     .search-box {
         display: none;
     }
-    
+
     .hero-title {
         font-size: 2rem;
     }
-    
+
     .hero-meta {
         font-size: 0.85rem;
         flex-wrap: wrap;
         gap: 0.5rem;
     }
-    
+
     .hero-btns {
         flex-direction: column;
     }
-    
+
     .btn {
         width: 100%;
         justify-content: center;
