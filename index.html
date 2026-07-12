@@ -1,0 +1,1121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CineWave | Premium Cinematic Experience</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome for Premium Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- ==========================================
+       INTERACTIVE CONTROLS (RADIO & CHECKBOXES)
+       ========================================== -->
+    
+    <!-- Genre Filter Radios -->
+    <input type="radio" name="genre-filter" id="genre-all" checked class="genre-radio">
+    <input type="radio" name="genre-filter" id="genre-scifi" class="genre-radio">
+    <input type="radio" name="genre-filter" id="genre-action" class="genre-radio">
+    <input type="radio" name="genre-filter" id="genre-drama" class="genre-radio">
+    <input type="radio" name="genre-filter" id="genre-thriller" class="genre-radio">
+    <input type="radio" name="genre-filter" id="genre-anime" class="genre-radio">
+
+    <!-- Watchlist Toggle Checkboxes -->
+    <input type="checkbox" id="watch-interstellar" class="watchlist-checkbox">
+    <input type="checkbox" id="watch-dark-knight" class="watchlist-checkbox">
+    <input type="checkbox" id="watch-inception" class="watchlist-checkbox">
+    <input type="checkbox" id="watch-spirited-away" class="watchlist-checkbox">
+    <input type="checkbox" id="watch-parasite" class="watchlist-checkbox">
+    <input type="checkbox" id="watch-dune-two" class="watchlist-checkbox">
+    <input type="checkbox" id="watch-spider-verse" class="watchlist-checkbox">
+    <input type="checkbox" id="watch-whiplash" class="watchlist-checkbox">
+
+    <!-- Header & Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="#" class="nav-logo">
+                <span class="logo-accent"><i class="fa-solid fa-compact-disc fa-spin logo-spin"></i> Cine</span>Wave
+            </a>
+            
+            <ul class="nav-menu">
+                <li><a href="#" class="nav-link">Home</a></li>
+                <li><a href="#movies" class="nav-link">Browse</a></li>
+                <li><a href="#watchlist" class="nav-link">Watchlist <span id="watchlist-count" class="badge"></span></a></li>
+            </ul>
+            
+            <div class="nav-actions">
+                <div class="search-box">
+                    <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                    <input type="text" placeholder="Search (Pure HTML/CSS)..." disabled title="Search requires JavaScript, but visual is styled">
+                </div>
+                <div class="user-profile">
+                    <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=100&q=80" alt="Profile" class="avatar">
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Showcase Section (Featuring Interstellar) -->
+    <header class="hero" id="hero-banner" style="background-image: url('https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1400&q=80')">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <div class="hero-tag">FEATURED SELECTION</div>
+            <h1 class="hero-title">Interstellar</h1>
+            <div class="hero-meta">
+                <span class="hero-rating"><i class="fa-solid fa-star"></i> 8.7</span>
+                <span class="divider">|</span>
+                <span>2014</span>
+                <span class="divider">|</span>
+                <span>2h 49m</span>
+                <span class="divider">|</span>
+                <span class="hero-genres">Sci-Fi, Drama, Adventure</span>
+            </div>
+            <p class="hero-description">
+                The adventures of a group of explorers who make use of a newly discovered wormhole to surpass the limitations on human space travel and conquer the vast distances involved in an interstellar voyage.
+            </p>
+            <div class="hero-btns">
+                <a href="#trailer-interstellar" class="btn btn-primary">
+                    <i class="fa-solid fa-play"></i> Play Trailer
+                </a>
+                <label for="watch-interstellar" class="btn btn-secondary hero-watchlist-label" id="hero-watch-label">
+                    <span class="watch-text-add"><i class="fa-solid fa-plus"></i> Add to Watchlist</span>
+                    <span class="watch-text-remove"><i class="fa-solid fa-check"></i> Added to Watchlist</span>
+                </label>
+            </div>
+        </div>
+    </header>
+
+    <main class="content-wrapper">
+        <!-- Genre Filter Section -->
+        <section class="filters-section">
+            <div class="section-title-wrap">
+                <h2 class="section-title">Explore Genres</h2>
+                <div class="decorator"></div>
+            </div>
+            <div class="genre-container">
+                <label for="genre-all" class="genre-chip-label" id="label-all">All</label>
+                <label for="genre-scifi" class="genre-chip-label" id="label-scifi">Sci-Fi</label>
+                <label for="genre-action" class="genre-chip-label" id="label-action">Action</label>
+                <label for="genre-drama" class="genre-chip-label" id="label-drama">Drama</label>
+                <label for="genre-thriller" class="genre-chip-label" id="label-thriller">Thriller</label>
+                <label for="genre-anime" class="genre-chip-label" id="label-anime">Anime</label>
+            </div>
+        </section>
+
+        <!-- Movie Lists / Grid -->
+        <section class="movies-section" id="movies">
+            <div class="section-title-wrap">
+                <h2 class="section-title">Trending Now</h2>
+                <div class="decorator"></div>
+            </div>
+            
+            <div class="movies-grid-scroll" id="trending-grid">
+                <!-- Movie Card 1: Interstellar -->
+                <div class="movie-card scifi drama adventure">
+                    <div class="card-img-wrap">
+                        <img src="https://images.unsplash.com/photo-1506703719100-a0f3a48c0f86?auto=format&fit=crop&w=600&q=80" alt="Interstellar" loading="lazy">
+                        <div class="card-overlay">
+                            <a href="#modal-interstellar" class="card-play-btn" title="View Details">
+                                <i class="fa-solid fa-info"></i>
+                            </a>
+                        </div>
+                        <div class="card-rating-badge">
+                            <i class="fa-solid fa-star"></i> 8.7
+                        </div>
+                    </div>
+                    <div class="card-info">
+                        <h3 class="card-title">Interstellar</h3>
+                        <div class="card-meta">
+                            <span class="card-year">2014</span>
+                            <label for="watch-interstellar" class="card-watchlist-btn" id="card-watch-interstellar" title="Add to Watchlist">
+                                <i class="fa-bookmark bookmark-state-icon" id="card-watch-icon-interstellar"></i>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Movie Card 2: The Dark Knight -->
+                <div class="movie-card action drama thriller">
+                    <div class="card-img-wrap">
+                        <img src="https://images.unsplash.com/photo-1509198397868-475647b2a1e5?auto=format&fit=crop&w=600&q=80" alt="The Dark Knight" loading="lazy">
+                        <div class="card-overlay">
+                            <a href="#modal-dark-knight" class="card-play-btn" title="View Details">
+                                <i class="fa-solid fa-info"></i>
+                            </a>
+                        </div>
+                        <div class="card-rating-badge">
+                            <i class="fa-solid fa-star"></i> 9.0
+                        </div>
+                    </div>
+                    <div class="card-info">
+                        <h3 class="card-title">The Dark Knight</h3>
+                        <div class="card-meta">
+                            <span class="card-year">2008</span>
+                            <label for="watch-dark-knight" class="card-watchlist-btn" id="card-watch-dark-knight" title="Add to Watchlist">
+                                <i class="fa-bookmark bookmark-state-icon" id="card-watch-icon-dark-knight"></i>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Movie Card 3: Inception -->
+                <div class="movie-card scifi action thriller">
+                    <div class="card-img-wrap">
+                        <img src="https://images.unsplash.com/photo-1508739773434-c26b3d09e071?auto=format&fit=crop&w=600&q=80" alt="Inception" loading="lazy">
+                        <div class="card-overlay">
+                            <a href="#modal-inception" class="card-play-btn" title="View Details">
+                                <i class="fa-solid fa-info"></i>
+                            </a>
+                        </div>
+                        <div class="card-rating-badge">
+                            <i class="fa-solid fa-star"></i> 8.8
+                        </div>
+                    </div>
+                    <div class="card-info">
+                        <h3 class="card-title">Inception</h3>
+                        <div class="card-meta">
+                            <span class="card-year">2010</span>
+                            <label for="watch-inception" class="card-watchlist-btn" id="card-watch-inception" title="Add to Watchlist">
+                                <i class="fa-bookmark bookmark-state-icon" id="card-watch-icon-inception"></i>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Movie Card 5: Parasite -->
+                <div class="movie-card drama thriller">
+                    <div class="card-img-wrap">
+                        <img src="https://images.unsplash.com/photo-1568605114967-8130f3a36994?auto=format&fit=crop&w=600&q=80" alt="Parasite" loading="lazy">
+                        <div class="card-overlay">
+                            <a href="#modal-parasite" class="card-play-btn" title="View Details">
+                                <i class="fa-solid fa-info"></i>
+                            </a>
+                        </div>
+                        <div class="card-rating-badge">
+                            <i class="fa-solid fa-star"></i> 8.5
+                        </div>
+                    </div>
+                    <div class="card-info">
+                        <h3 class="card-title">Parasite</h3>
+                        <div class="card-meta">
+                            <span class="card-year">2019</span>
+                            <label for="watch-parasite" class="card-watchlist-btn" id="card-watch-parasite" title="Add to Watchlist">
+                                <i class="fa-bookmark bookmark-state-icon" id="card-watch-icon-parasite"></i>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Movie Card 6: Dune: Part Two -->
+                <div class="movie-card scifi action">
+                    <div class="card-img-wrap">
+                        <img src="https://images.unsplash.com/photo-1547234935-80c7145ec969?auto=format&fit=crop&w=600&q=80" alt="Dune: Part Two" loading="lazy">
+                        <div class="card-overlay">
+                            <a href="#modal-dune-two" class="card-play-btn" title="View Details">
+                                <i class="fa-solid fa-info"></i>
+                            </a>
+                        </div>
+                        <div class="card-rating-badge">
+                            <i class="fa-solid fa-star"></i> 8.9
+                        </div>
+                    </div>
+                    <div class="card-info">
+                        <h3 class="card-title">Dune: Part Two</h3>
+                        <div class="card-meta">
+                            <span class="card-year">2024</span>
+                            <label for="watch-dune-two" class="card-watchlist-btn" id="card-watch-dune-two" title="Add to Watchlist">
+                                <i class="fa-bookmark bookmark-state-icon" id="card-watch-icon-dune-two"></i>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="movies-section">
+            <div class="section-title-wrap">
+                <h2 class="section-title">All Movies</h2>
+                <div class="decorator"></div>
+            </div>
+            
+            <div class="movies-grid" id="all-movies-grid">
+                <!-- Movie 1: Interstellar -->
+                <div class="movie-card scifi drama adventure">
+                    <div class="card-img-wrap">
+                        <img src="https://images.unsplash.com/photo-1506703719100-a0f3a48c0f86?auto=format&fit=crop&w=600&q=80" alt="Interstellar">
+                        <div class="card-overlay">
+                            <a href="#modal-interstellar" class="card-play-btn"><i class="fa-solid fa-info"></i></a>
+                        </div>
+                        <div class="card-rating-badge"><i class="fa-solid fa-star"></i> 8.7</div>
+                    </div>
+                    <div class="card-info">
+                        <h3 class="card-title">Interstellar</h3>
+                        <div class="card-meta">
+                            <span class="card-year">2014</span>
+                            <label for="watch-interstellar" class="card-watchlist-btn"><i class="fa-bookmark bookmark-state-icon" id="card-watch-icon-interstellar-grid"></i></label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Movie 2: The Dark Knight -->
+                <div class="movie-card action drama thriller">
+                    <div class="card-img-wrap">
+                        <img src="https://images.unsplash.com/photo-1509198397868-475647b2a1e5?auto=format&fit=crop&w=600&q=80" alt="The Dark Knight">
+                        <div class="card-overlay">
+                            <a href="#modal-dark-knight" class="card-play-btn"><i class="fa-solid fa-info"></i></a>
+                        </div>
+                        <div class="card-rating-badge"><i class="fa-solid fa-star"></i> 9.0</div>
+                    </div>
+                    <div class="card-info">
+                        <h3 class="card-title">The Dark Knight</h3>
+                        <div class="card-meta">
+                            <span class="card-year">2008</span>
+                            <label for="watch-dark-knight" class="card-watchlist-btn"><i class="fa-bookmark bookmark-state-icon" id="card-watch-icon-dark-knight-grid"></i></label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Movie 3: Inception -->
+                <div class="movie-card scifi action thriller">
+                    <div class="card-img-wrap">
+                        <img src="https://images.unsplash.com/photo-1508739773434-c26b3d09e071?auto=format&fit=crop&w=600&q=80" alt="Inception">
+                        <div class="card-overlay">
+                            <a href="#modal-inception" class="card-play-btn"><i class="fa-solid fa-info"></i></a>
+                        </div>
+                        <div class="card-rating-badge"><i class="fa-solid fa-star"></i> 8.8</div>
+                    </div>
+                    <div class="card-info">
+                        <h3 class="card-title">Inception</h3>
+                        <div class="card-meta">
+                            <span class="card-year">2010</span>
+                            <label for="watch-inception" class="card-watchlist-btn"><i class="fa-bookmark bookmark-state-icon" id="card-watch-icon-inception-grid"></i></label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Movie 4: Spirited Away -->
+                <div class="movie-card anime fantasy adventure">
+                    <div class="card-img-wrap">
+                        <img src="https://images.unsplash.com/photo-1578632767115-351597cf2477?auto=format&fit=crop&w=600&q=80" alt="Spirited Away">
+                        <div class="card-overlay">
+                            <a href="#modal-spirited-away" class="card-play-btn"><i class="fa-solid fa-info"></i></a>
+                        </div>
+                        <div class="card-rating-badge"><i class="fa-solid fa-star"></i> 8.6</div>
+                    </div>
+                    <div class="card-info">
+                        <h3 class="card-title">Spirited Away</h3>
+                        <div class="card-meta">
+                            <span class="card-year">2001</span>
+                            <label for="watch-spirited-away" class="card-watchlist-btn"><i class="fa-bookmark bookmark-state-icon" id="card-watch-icon-spirited-away-grid"></i></label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Movie 5: Parasite -->
+                <div class="movie-card drama thriller">
+                    <div class="card-img-wrap">
+                        <img src="https://images.unsplash.com/photo-1568605114967-8130f3a36994?auto=format&fit=crop&w=600&q=80" alt="Parasite">
+                        <div class="card-overlay">
+                            <a href="#modal-parasite" class="card-play-btn"><i class="fa-solid fa-info"></i></a>
+                        </div>
+                        <div class="card-rating-badge"><i class="fa-solid fa-star"></i> 8.5</div>
+                    </div>
+                    <div class="card-info">
+                        <h3 class="card-title">Parasite</h3>
+                        <div class="card-meta">
+                            <span class="card-year">2019</span>
+                            <label for="watch-parasite" class="card-watchlist-btn"><i class="fa-bookmark bookmark-state-icon" id="card-watch-icon-parasite-grid"></i></label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Movie 6: Dune: Part Two -->
+                <div class="movie-card scifi action">
+                    <div class="card-img-wrap">
+                        <img src="https://images.unsplash.com/photo-1547234935-80c7145ec969?auto=format&fit=crop&w=600&q=80" alt="Dune: Part Two">
+                        <div class="card-overlay">
+                            <a href="#modal-dune-two" class="card-play-btn"><i class="fa-solid fa-info"></i></a>
+                        </div>
+                        <div class="card-rating-badge"><i class="fa-solid fa-star"></i> 8.9</div>
+                    </div>
+                    <div class="card-info">
+                        <h3 class="card-title">Dune: Part Two</h3>
+                        <div class="card-meta">
+                            <span class="card-year">2024</span>
+                            <label for="watch-dune-two" class="card-watchlist-btn"><i class="fa-bookmark bookmark-state-icon" id="card-watch-icon-dune-two-grid"></i></label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Movie 7: Spider-Man: Into the Spider-Verse -->
+                <div class="movie-card action anime scifi">
+                    <div class="card-img-wrap">
+                        <img src="https://images.unsplash.com/photo-1563089145-599997674d42?auto=format&fit=crop&w=600&q=80" alt="Spider-Man">
+                        <div class="card-overlay">
+                            <a href="#modal-spider-verse" class="card-play-btn"><i class="fa-solid fa-info"></i></a>
+                        </div>
+                        <div class="card-rating-badge"><i class="fa-solid fa-star"></i> 8.4</div>
+                    </div>
+                    <div class="card-info">
+                        <h3 class="card-title">Spider-Man: Spider-Verse</h3>
+                        <div class="card-meta">
+                            <span class="card-year">2018</span>
+                            <label for="watch-spider-verse" class="card-watchlist-btn"><i class="fa-bookmark bookmark-state-icon" id="card-watch-icon-spider-verse-grid"></i></label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Movie 8: Whiplash -->
+                <div class="movie-card drama">
+                    <div class="card-img-wrap">
+                        <img src="https://images.unsplash.com/photo-1511192336575-5a79af67a629?auto=format&fit=crop&w=600&q=80" alt="Whiplash">
+                        <div class="card-overlay">
+                            <a href="#modal-whiplash" class="card-play-btn"><i class="fa-solid fa-info"></i></a>
+                        </div>
+                        <div class="card-rating-badge"><i class="fa-solid fa-star"></i> 8.5</div>
+                    </div>
+                    <div class="card-info">
+                        <h3 class="card-title">Whiplash</h3>
+                        <div class="card-meta">
+                            <span class="card-year">2014</span>
+                            <label for="watch-whiplash" class="card-watchlist-btn"><i class="fa-bookmark bookmark-state-icon" id="card-watch-icon-whiplash-grid"></i></label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Watchlist Section -->
+        <section class="movies-section" id="watchlist">
+            <div class="section-title-wrap">
+                <h2 class="section-title">My Watchlist</h2>
+                <div class="decorator"></div>
+            </div>
+            
+            <!-- Shows when watchlist is empty -->
+            <div class="watchlist-empty" id="watchlist-empty-msg">
+                <i class="fa-regular fa-bookmark bookmark-icon"></i>
+                <p>Your watchlist is empty. Click bookmarks on the cards or "+ Watchlist" inside the details modals to add them!</p>
+            </div>
+            
+            <div class="movies-grid" id="watchlist-grid">
+                <!-- Movie cards are displayed conditionally based on checkboxes state -->
+                
+                <!-- Watchlist Interstellar Card -->
+                <div class="movie-card watchlist-card-interstellar scifi drama adventure">
+                    <div class="card-img-wrap">
+                        <img src="https://images.unsplash.com/photo-1506703719100-a0f3a48c0f86?auto=format&fit=crop&w=600&q=80" alt="Interstellar">
+                        <div class="card-overlay">
+                            <a href="#modal-interstellar" class="card-play-btn"><i class="fa-solid fa-info"></i></a>
+                        </div>
+                        <div class="card-rating-badge"><i class="fa-solid fa-star"></i> 8.7</div>
+                    </div>
+                    <div class="card-info">
+                        <h3 class="card-title">Interstellar</h3>
+                        <div class="card-meta">
+                            <span class="card-year">2014</span>
+                            <label for="watch-interstellar" class="card-watchlist-btn"><i class="fa-solid fa-bookmark" style="color: var(--accent-color);"></i></label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Watchlist The Dark Knight Card -->
+                <div class="movie-card watchlist-card-dark-knight action drama thriller">
+                    <div class="card-img-wrap">
+                        <img src="https://images.unsplash.com/photo-1509198397868-475647b2a1e5?auto=format&fit=crop&w=600&q=80" alt="The Dark Knight">
+                        <div class="card-overlay">
+                            <a href="#modal-dark-knight" class="card-play-btn"><i class="fa-solid fa-info"></i></a>
+                        </div>
+                        <div class="card-rating-badge"><i class="fa-solid fa-star"></i> 9.0</div>
+                    </div>
+                    <div class="card-info">
+                        <h3 class="card-title">The Dark Knight</h3>
+                        <div class="card-meta">
+                            <span class="card-year">2008</span>
+                            <label for="watch-dark-knight" class="card-watchlist-btn"><i class="fa-solid fa-bookmark" style="color: var(--accent-color);"></i></label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Watchlist Inception Card -->
+                <div class="movie-card watchlist-card-inception scifi action thriller">
+                    <div class="card-img-wrap">
+                        <img src="https://images.unsplash.com/photo-1508739773434-c26b3d09e071?auto=format&fit=crop&w=600&q=80" alt="Inception">
+                        <div class="card-overlay">
+                            <a href="#modal-inception" class="card-play-btn"><i class="fa-solid fa-info"></i></a>
+                        </div>
+                        <div class="card-rating-badge"><i class="fa-solid fa-star"></i> 8.8</div>
+                    </div>
+                    <div class="card-info">
+                        <h3 class="card-title">Inception</h3>
+                        <div class="card-meta">
+                            <span class="card-year">2010</span>
+                            <label for="watch-inception" class="card-watchlist-btn"><i class="fa-solid fa-bookmark" style="color: var(--accent-color);"></i></label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Watchlist Spirited Away Card -->
+                <div class="movie-card watchlist-card-spirited-away anime fantasy adventure">
+                    <div class="card-img-wrap">
+                        <img src="https://images.unsplash.com/photo-1578632767115-351597cf2477?auto=format&fit=crop&w=600&q=80" alt="Spirited Away">
+                        <div class="card-overlay">
+                            <a href="#modal-spirited-away" class="card-play-btn"><i class="fa-solid fa-info"></i></a>
+                        </div>
+                        <div class="card-rating-badge"><i class="fa-solid fa-star"></i> 8.6</div>
+                    </div>
+                    <div class="card-info">
+                        <h3 class="card-title">Spirited Away</h3>
+                        <div class="card-meta">
+                            <span class="card-year">2001</span>
+                            <label for="watch-spirited-away" class="card-watchlist-btn"><i class="fa-solid fa-bookmark" style="color: var(--accent-color);"></i></label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Watchlist Parasite Card -->
+                <div class="movie-card watchlist-card-parasite drama thriller">
+                    <div class="card-img-wrap">
+                        <img src="https://images.unsplash.com/photo-1568605114967-8130f3a36994?auto=format&fit=crop&w=600&q=80" alt="Parasite">
+                        <div class="card-overlay">
+                            <a href="#modal-parasite" class="card-play-btn"><i class="fa-solid fa-info"></i></a>
+                        </div>
+                        <div class="card-rating-badge"><i class="fa-solid fa-star"></i> 8.5</div>
+                    </div>
+                    <div class="card-info">
+                        <h3 class="card-title">Parasite</h3>
+                        <div class="card-meta">
+                            <span class="card-year">2019</span>
+                            <label for="watch-parasite" class="card-watchlist-btn"><i class="fa-solid fa-bookmark" style="color: var(--accent-color);"></i></label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Watchlist Dune Card -->
+                <div class="movie-card watchlist-card-dune-two scifi action">
+                    <div class="card-img-wrap">
+                        <img src="https://images.unsplash.com/photo-1547234935-80c7145ec969?auto=format&fit=crop&w=600&q=80" alt="Dune: Part Two">
+                        <div class="card-overlay">
+                            <a href="#modal-dune-two" class="card-play-btn"><i class="fa-solid fa-info"></i></a>
+                        </div>
+                        <div class="card-rating-badge"><i class="fa-solid fa-star"></i> 8.9</div>
+                    </div>
+                    <div class="card-info">
+                        <h3 class="card-title">Dune: Part Two</h3>
+                        <div class="card-meta">
+                            <span class="card-year">2024</span>
+                            <label for="watch-dune-two" class="card-watchlist-btn"><i class="fa-solid fa-bookmark" style="color: var(--accent-color);"></i></label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Watchlist Spider-Man Card -->
+                <div class="movie-card watchlist-card-spider-verse action anime scifi">
+                    <div class="card-img-wrap">
+                        <img src="https://images.unsplash.com/photo-1563089145-599997674d42?auto=format&fit=crop&w=600&q=80" alt="Spider-Man">
+                        <div class="card-overlay">
+                            <a href="#modal-spider-verse" class="card-play-btn"><i class="fa-solid fa-info"></i></a>
+                        </div>
+                        <div class="card-rating-badge"><i class="fa-solid fa-star"></i> 8.4</div>
+                    </div>
+                    <div class="card-info">
+                        <h3 class="card-title">Spider-Man: Spider-Verse</h3>
+                        <div class="card-meta">
+                            <span class="card-year">2018</span>
+                            <label for="watch-spider-verse" class="card-watchlist-btn"><i class="fa-solid fa-bookmark" style="color: var(--accent-color);"></i></label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Watchlist Whiplash Card -->
+                <div class="movie-card watchlist-card-whiplash drama">
+                    <div class="card-img-wrap">
+                        <img src="https://images.unsplash.com/photo-1511192336575-5a79af67a629?auto=format&fit=crop&w=600&q=80" alt="Whiplash">
+                        <div class="card-overlay">
+                            <a href="#modal-whiplash" class="card-play-btn"><i class="fa-solid fa-info"></i></a>
+                        </div>
+                        <div class="card-rating-badge"><i class="fa-solid fa-star"></i> 8.5</div>
+                    </div>
+                    <div class="card-info">
+                        <h3 class="card-title">Whiplash</h3>
+                        <div class="card-meta">
+                            <span class="card-year">2014</span>
+                            <label for="watch-whiplash" class="card-watchlist-btn"><i class="fa-solid fa-bookmark" style="color: var(--accent-color);"></i></label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-logo">
+                <span class="logo-accent">Cine</span>Wave
+            </div>
+            <p class="footer-desc">Your ultimate destination for discovering award-winning cinematic experiences, trending blockbusters, and indie masterpieces.</p>
+            <div class="footer-links">
+                <a href="#">About Us</a>
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+                <a href="#">Contact Support</a>
+            </div>
+            <div class="footer-socials">
+                <a href="#"><i class="fa-brands fa-twitter"></i></a>
+                <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                <a href="#"><i class="fa-brands fa-youtube"></i></a>
+                <a href="#"><i class="fa-brands fa-tiktok"></i></a>
+            </div>
+            <p class="footer-copy">&copy; 2026 CineWave. Built for cinema lovers worldwide.</p>
+        </div>
+    </footer>
+
+    <!-- ==========================================
+       MOVIE DETAILS MODALS (PURE HTML/CSS VIA :target)
+       ========================================== -->
+    
+    <!-- Modal 1: Interstellar -->
+    <div class="modal" id="modal-interstellar">
+        <a href="#movies" class="modal-overlay"></a>
+        <div class="modal-content">
+            <a href="#movies" class="modal-close">&times;</a>
+            <div class="modal-body">
+                <div class="modal-header-bg" style="background-image: url('https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1200&q=80')">
+                    <div class="modal-header-overlay"></div>
+                </div>
+                <div class="modal-details-grid">
+                    <div class="modal-poster-col">
+                        <img src="https://images.unsplash.com/photo-1506703719100-a0f3a48c0f86?auto=format&fit=crop&w=600&q=80" alt="Interstellar Poster" class="modal-poster">
+                    </div>
+                    <div class="modal-info-col">
+                        <div class="modal-tagline">MANKIND WAS BORN ON EARTH. IT WAS NEVER MEANT TO DIE HERE.</div>
+                        <h2 class="modal-title">Interstellar</h2>
+                        <div class="modal-meta">
+                            <span class="modal-rating"><i class="fa-solid fa-star"></i> 8.7</span>
+                            <span class="divider">|</span>
+                            <span>2014</span>
+                            <span class="divider">|</span>
+                            <span>2h 49m</span>
+                        </div>
+                        <div class="modal-genres">
+                            <span class="modal-genre-chip">Sci-Fi</span>
+                            <span class="modal-genre-chip">Drama</span>
+                            <span class="modal-genre-chip">Adventure</span>
+                        </div>
+                        <h3 class="modal-heading">Overview</h3>
+                        <p class="modal-overview">
+                            The adventures of a group of explorers who make use of a newly discovered wormhole to surpass the limitations on human space travel and conquer the vast distances involved in an interstellar voyage.
+                        </p>
+                        <div class="modal-people-grid">
+                            <div>
+                                <span class="label">Director</span>
+                                <span class="val">Christopher Nolan</span>
+                            </div>
+                            <div>
+                                <span class="label">Cast</span>
+                                <span class="val">Matthew McConaughey, Anne Hathaway, Jessica Chastain, Michael Caine</span>
+                            </div>
+                        </div>
+                        <div class="modal-actions">
+                            <a href="#trailer-interstellar" class="btn btn-primary"><i class="fa-solid fa-play"></i> Play Trailer</a>
+                            <label for="watch-interstellar" class="btn btn-secondary modal-watchlist-label" id="modal-watch-label-interstellar">
+                                <span class="watch-text-add"><i class="fa-solid fa-plus"></i> Add to Watchlist</span>
+                                <span class="watch-text-remove"><i class="fa-solid fa-check"></i> Added to Watchlist</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal 2: The Dark Knight -->
+    <div class="modal" id="modal-dark-knight">
+        <a href="#movies" class="modal-overlay"></a>
+        <div class="modal-content">
+            <a href="#movies" class="modal-close">&times;</a>
+            <div class="modal-body">
+                <div class="modal-header-bg" style="background-image: url('https://images.unsplash.com/photo-1478760329108-5c3ed9d495a0?auto=format&fit=crop&w=1200&q=80')">
+                    <div class="modal-header-overlay"></div>
+                </div>
+                <div class="modal-details-grid">
+                    <div class="modal-poster-col">
+                        <img src="https://images.unsplash.com/photo-1509198397868-475647b2a1e5?auto=format&fit=crop&w=600&q=80" alt="The Dark Knight Poster" class="modal-poster">
+                    </div>
+                    <div class="modal-info-col">
+                        <div class="modal-tagline">WHY SO SERIOUS?</div>
+                        <h2 class="modal-title">The Dark Knight</h2>
+                        <div class="modal-meta">
+                            <span class="modal-rating"><i class="fa-solid fa-star"></i> 9.0</span>
+                            <span class="divider">|</span>
+                            <span>2008</span>
+                            <span class="divider">|</span>
+                            <span>2h 32m</span>
+                        </div>
+                        <div class="modal-genres">
+                            <span class="modal-genre-chip">Action</span>
+                            <span class="modal-genre-chip">Drama</span>
+                            <span class="modal-genre-chip">Thriller</span>
+                        </div>
+                        <h3 class="modal-heading">Overview</h3>
+                        <p class="modal-overview">
+                            When the menace known as the Joker wreaks havoc and chaos on the people of Gotham, Batman must accept one of the greatest psychological and physical tests of his ability to fight injustice.
+                        </p>
+                        <div class="modal-people-grid">
+                            <div>
+                                <span class="label">Director</span>
+                                <span class="val">Christopher Nolan</span>
+                            </div>
+                            <div>
+                                <span class="label">Cast</span>
+                                <span class="val">Christian Bale, Heath Ledger, Aaron Eckhart, Maggie Gyllenhaal</span>
+                            </div>
+                        </div>
+                        <div class="modal-actions">
+                            <a href="#trailer-dark-knight" class="btn btn-primary"><i class="fa-solid fa-play"></i> Play Trailer</a>
+                            <label for="watch-dark-knight" class="btn btn-secondary modal-watchlist-label" id="modal-watch-label-dark-knight">
+                                <span class="watch-text-add"><i class="fa-solid fa-plus"></i> Add to Watchlist</span>
+                                <span class="watch-text-remove"><i class="fa-solid fa-check"></i> Added to Watchlist</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal 3: Inception -->
+    <div class="modal" id="modal-inception">
+        <a href="#movies" class="modal-overlay"></a>
+        <div class="modal-content">
+            <a href="#movies" class="modal-close">&times;</a>
+            <div class="modal-body">
+                <div class="modal-header-bg" style="background-image: url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1200&q=80')">
+                    <div class="modal-header-overlay"></div>
+                </div>
+                <div class="modal-details-grid">
+                    <div class="modal-poster-col">
+                        <img src="https://images.unsplash.com/photo-1508739773434-c26b3d09e071?auto=format&fit=crop&w=600&q=80" alt="Inception Poster" class="modal-poster">
+                    </div>
+                    <div class="modal-info-col">
+                        <div class="modal-tagline">YOUR MIND IS THE SCENE OF THE CRIME.</div>
+                        <h2 class="modal-title">Inception</h2>
+                        <div class="modal-meta">
+                            <span class="modal-rating"><i class="fa-solid fa-star"></i> 8.8</span>
+                            <span class="divider">|</span>
+                            <span>2010</span>
+                            <span class="divider">|</span>
+                            <span>2h 28m</span>
+                        </div>
+                        <div class="modal-genres">
+                            <span class="modal-genre-chip">Sci-Fi</span>
+                            <span class="modal-genre-chip">Action</span>
+                            <span class="modal-genre-chip">Thriller</span>
+                        </div>
+                        <h3 class="modal-heading">Overview</h3>
+                        <p class="modal-overview">
+                            A thief who steals corporate secrets through the use of dream-sharing technology is given the inverse task of planting an idea into the mind of a C.E.O., but his tragic past may doom the project.
+                        </p>
+                        <div class="modal-people-grid">
+                            <div>
+                                <span class="label">Director</span>
+                                <span class="val">Christopher Nolan</span>
+                            </div>
+                            <div>
+                                <span class="label">Cast</span>
+                                <span class="val">Leonardo DiCaprio, Joseph Gordon-Levitt, Elliot Page, Tom Hardy</span>
+                            </div>
+                        </div>
+                        <div class="modal-actions">
+                            <a href="#trailer-inception" class="btn btn-primary"><i class="fa-solid fa-play"></i> Play Trailer</a>
+                            <label for="watch-inception" class="btn btn-secondary modal-watchlist-label" id="modal-watch-label-inception">
+                                <span class="watch-text-add"><i class="fa-solid fa-plus"></i> Add to Watchlist</span>
+                                <span class="watch-text-remove"><i class="fa-solid fa-check"></i> Added to Watchlist</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal 4: Spirited Away -->
+    <div class="modal" id="modal-spirited-away">
+        <a href="#movies" class="modal-overlay"></a>
+        <div class="modal-content">
+            <a href="#movies" class="modal-close">&times;</a>
+            <div class="modal-body">
+                <div class="modal-header-bg" style="background-image: url('https://images.unsplash.com/photo-1528164344705-47542687000d?auto=format&fit=crop&w=1200&q=80')">
+                    <div class="modal-header-overlay"></div>
+                </div>
+                <div class="modal-details-grid">
+                    <div class="modal-poster-col">
+                        <img src="https://images.unsplash.com/photo-1578632767115-351597cf2477?auto=format&fit=crop&w=600&q=80" alt="Spirited Away Poster" class="modal-poster">
+                    </div>
+                    <div class="modal-info-col">
+                        <div class="modal-tagline">NOTHING THAT HAPPENS IS EVER FORGOTTEN, EVEN IF YOU CAN'T REMEMBER IT.</div>
+                        <h2 class="modal-title">Spirited Away</h2>
+                        <div class="modal-meta">
+                            <span class="modal-rating"><i class="fa-solid fa-star"></i> 8.6</span>
+                            <span class="divider">|</span>
+                            <span>2001</span>
+                            <span class="divider">|</span>
+                            <span>2h 5m</span>
+                        </div>
+                        <div class="modal-genres">
+                            <span class="modal-genre-chip">Anime</span>
+                            <span class="modal-genre-chip">Fantasy</span>
+                            <span class="modal-genre-chip">Adventure</span>
+                        </div>
+                        <h3 class="modal-heading">Overview</h3>
+                        <p class="modal-overview">
+                            During her family's move to the suburbs, a sullen 10-year-old girl wanders into a world ruled by gods, witches, and spirits, and where humans are changed into beasts.
+                        </p>
+                        <div class="modal-people-grid">
+                            <div>
+                                <span class="label">Director</span>
+                                <span class="val">Hayao Miyazaki</span>
+                            </div>
+                            <div>
+                                <span class="label">Cast</span>
+                                <span class="val">Rumi Hiiragi, Miyu Irino, Mari Natsuki, Takashi Naito</span>
+                            </div>
+                        </div>
+                        <div class="modal-actions">
+                            <a href="#trailer-spirited-away" class="btn btn-primary"><i class="fa-solid fa-play"></i> Play Trailer</a>
+                            <label for="watch-spirited-away" class="btn btn-secondary modal-watchlist-label" id="modal-watch-label-spirited-away">
+                                <span class="watch-text-add"><i class="fa-solid fa-plus"></i> Add to Watchlist</span>
+                                <span class="watch-text-remove"><i class="fa-solid fa-check"></i> Added to Watchlist</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal 5: Parasite -->
+    <div class="modal" id="modal-parasite">
+        <a href="#movies" class="modal-overlay"></a>
+        <div class="modal-content">
+            <a href="#movies" class="modal-close">&times;</a>
+            <div class="modal-body">
+                <div class="modal-header-bg" style="background-image: url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=80')">
+                    <div class="modal-header-overlay"></div>
+                </div>
+                <div class="modal-details-grid">
+                    <div class="modal-poster-col">
+                        <img src="https://images.unsplash.com/photo-1568605114967-8130f3a36994?auto=format&fit=crop&w=600&q=80" alt="Parasite Poster" class="modal-poster">
+                    </div>
+                    <div class="modal-info-col">
+                        <div class="modal-tagline">ACT AS IF YOU OWN THE PLACE.</div>
+                        <h2 class="modal-title">Parasite</h2>
+                        <div class="modal-meta">
+                            <span class="modal-rating"><i class="fa-solid fa-star"></i> 8.5</span>
+                            <span class="divider">|</span>
+                            <span>2019</span>
+                            <span class="divider">|</span>
+                            <span>2h 12m</span>
+                        </div>
+                        <div class="modal-genres">
+                            <span class="modal-genre-chip">Thriller</span>
+                            <span class="modal-genre-chip">Drama</span>
+                            <span class="modal-genre-chip">Comedy</span>
+                        </div>
+                        <h3 class="modal-heading">Overview</h3>
+                        <p class="modal-overview">
+                            Greed and class discrimination threaten the newly formed symbiotic relationship between the wealthy Park family and the destitute Kim clan.
+                        </p>
+                        <div class="modal-people-grid">
+                            <div>
+                                <span class="label">Director</span>
+                                <span class="val">Bong Joon Ho</span>
+                            </div>
+                            <div>
+                                <span class="label">Cast</span>
+                                <span class="val">Song Kang-ho, Lee Sun-kyun, Cho Yeo-jeong, Choi Woo-shik</span>
+                            </div>
+                        </div>
+                        <div class="modal-actions">
+                            <a href="#trailer-parasite" class="btn btn-primary"><i class="fa-solid fa-play"></i> Play Trailer</a>
+                            <label for="watch-parasite" class="btn btn-secondary modal-watchlist-label" id="modal-watch-label-parasite">
+                                <span class="watch-text-add"><i class="fa-solid fa-plus"></i> Add to Watchlist</span>
+                                <span class="watch-text-remove"><i class="fa-solid fa-check"></i> Added to Watchlist</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal 6: Dune: Part Two -->
+    <div class="modal" id="modal-dune-two">
+        <a href="#movies" class="modal-overlay"></a>
+        <div class="modal-content">
+            <a href="#movies" class="modal-close">&times;</a>
+            <div class="modal-body">
+                <div class="modal-header-bg" style="background-image: url('https://images.unsplash.com/photo-1509316975850-ff9c5deb0cd9?auto=format&fit=crop&w=1200&q=80')">
+                    <div class="modal-header-overlay"></div>
+                </div>
+                <div class="modal-details-grid">
+                    <div class="modal-poster-col">
+                        <img src="https://images.unsplash.com/photo-1547234935-80c7145ec969?auto=format&fit=crop&w=600&q=80" alt="Dune 2 Poster" class="modal-poster">
+                    </div>
+                    <div class="modal-info-col">
+                        <div class="modal-tagline">LONG LIVE THE FIGHTERS.</div>
+                        <h2 class="modal-title">Dune: Part Two</h2>
+                        <div class="modal-meta">
+                            <span class="modal-rating"><i class="fa-solid fa-star"></i> 8.9</span>
+                            <span class="divider">|</span>
+                            <span>2024</span>
+                            <span class="divider">|</span>
+                            <span>2h 46m</span>
+                        </div>
+                        <div class="modal-genres">
+                            <span class="modal-genre-chip">Sci-Fi</span>
+                            <span class="modal-genre-chip">Action</span>
+                            <span class="modal-genre-chip">Adventure</span>
+                        </div>
+                        <h3 class="modal-heading">Overview</h3>
+                        <p class="modal-overview">
+                            Paul Atreides unites with Chani and the Fremen while seeking revenge against the conspirators who destroyed his family. Facing a choice between the love of his life and the fate of the universe, he endeavors to prevent a terrible future only he can foresee.
+                        </p>
+                        <div class="modal-people-grid">
+                            <div>
+                                <span class="label">Director</span>
+                                <span class="val">Denis Villeneuve</span>
+                            </div>
+                            <div>
+                                <span class="label">Cast</span>
+                                <span class="val">Timothée Chalamet, Zendaya, Rebecca Ferguson, Javier Bardem</span>
+                            </div>
+                        </div>
+                        <div class="modal-actions">
+                            <a href="#trailer-dune-two" class="btn btn-primary"><i class="fa-solid fa-play"></i> Play Trailer</a>
+                            <label for="watch-dune-two" class="btn btn-secondary modal-watchlist-label" id="modal-watch-label-dune-two">
+                                <span class="watch-text-add"><i class="fa-solid fa-plus"></i> Add to Watchlist</span>
+                                <span class="watch-text-remove"><i class="fa-solid fa-check"></i> Added to Watchlist</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal 7: Spider-Man -->
+    <div class="modal" id="modal-spider-verse">
+        <a href="#movies" class="modal-overlay"></a>
+        <div class="modal-content">
+            <a href="#movies" class="modal-close">&times;</a>
+            <div class="modal-body">
+                <div class="modal-header-bg" style="background-image: url('https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=1200&q=80')">
+                    <div class="modal-header-overlay"></div>
+                </div>
+                <div class="modal-details-grid">
+                    <div class="modal-poster-col">
+                        <img src="https://images.unsplash.com/photo-1563089145-599997674d42?auto=format&fit=crop&w=600&q=80" alt="Spider-Man Poster" class="modal-poster">
+                    </div>
+                    <div class="modal-info-col">
+                        <div class="modal-tagline">ANYONE CAN WEAR THE MASK.</div>
+                        <h2 class="modal-title">Spider-Man: Into the Spider-Verse</h2>
+                        <div class="modal-meta">
+                            <span class="modal-rating"><i class="fa-solid fa-star"></i> 8.4</span>
+                            <span class="divider">|</span>
+                            <span>2018</span>
+                            <span class="divider">|</span>
+                            <span>1h 57m</span>
+                        </div>
+                        <div class="modal-genres">
+                            <span class="modal-genre-chip">Action</span>
+                            <span class="modal-genre-chip">Anime</span>
+                            <span class="modal-genre-chip">Sci-Fi</span>
+                        </div>
+                        <h3 class="modal-heading">Overview</h3>
+                        <p class="modal-overview">
+                            Teen Miles Morales becomes the Spider-Man of his universe and must join with five spider-powered individuals from other dimensions to stop a threat for all realities.
+                        </p>
+                        <div class="modal-people-grid">
+                            <div>
+                                <span class="label">Director</span>
+                                <span class="val">Bob Persichetti, Peter Ramsey</span>
+                            </div>
+                            <div>
+                                <span class="label">Cast</span>
+                                <span class="val">Shameik Moore, Jake Johnson, Hailee Steinfeld, Mahershala Ali</span>
+                            </div>
+                        </div>
+                        <div class="modal-actions">
+                            <a href="#trailer-spider-verse" class="btn btn-primary"><i class="fa-solid fa-play"></i> Play Trailer</a>
+                            <label for="watch-spider-verse" class="btn btn-secondary modal-watchlist-label" id="modal-watch-label-spider-verse">
+                                <span class="watch-text-add"><i class="fa-solid fa-plus"></i> Add to Watchlist</span>
+                                <span class="watch-text-remove"><i class="fa-solid fa-check"></i> Added to Watchlist</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal 8: Whiplash -->
+    <div class="modal" id="modal-whiplash">
+        <a href="#movies" class="modal-overlay"></a>
+        <div class="modal-content">
+            <a href="#movies" class="modal-close">&times;</a>
+            <div class="modal-body">
+                <div class="modal-header-bg" style="background-image: url('https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=1200&q=80')">
+                    <div class="modal-header-overlay"></div>
+                </div>
+                <div class="modal-details-grid">
+                    <div class="modal-poster-col">
+                        <img src="https://images.unsplash.com/photo-1511192336575-5a79af67a629?auto=format&fit=crop&w=600&q=80" alt="Whiplash Poster" class="modal-poster">
+                    </div>
+                    <div class="modal-info-col">
+                        <div class="modal-tagline">NOT QUITE MY TEMPO.</div>
+                        <h2 class="modal-title">Whiplash</h2>
+                        <div class="modal-meta">
+                            <span class="modal-rating"><i class="fa-solid fa-star"></i> 8.5</span>
+                            <span class="divider">|</span>
+                            <span>2014</span>
+                            <span class="divider">|</span>
+                            <span>1h 46m</span>
+                        </div>
+                        <div class="modal-genres">
+                            <span class="modal-genre-chip">Drama</span>
+                            <span class="modal-genre-chip">Music</span>
+                        </div>
+                        <h3 class="modal-heading">Overview</h3>
+                        <p class="modal-overview">
+                            A promising young drummer enrolls at a cut-throat music conservatory where his dreams of greatness are mentored by an instructor who will stop at nothing to realize a student's potential.
+                        </p>
+                        <div class="modal-people-grid">
+                            <div>
+                                <span class="label">Director</span>
+                                <span class="val">Damien Chazelle</span>
+                            </div>
+                            <div>
+                                <span class="label">Cast</span>
+                                <span class="val">Miles Teller, J.K. Simmons, Paul Reiser, Melissa Benoist</span>
+                            </div>
+                        </div>
+                        <div class="modal-actions">
+                            <a href="#trailer-whiplash" class="btn btn-primary"><i class="fa-solid fa-play"></i> Play Trailer</a>
+                            <label for="watch-whiplash" class="btn btn-secondary modal-watchlist-label" id="modal-watch-label-whiplash">
+                                <span class="watch-text-add"><i class="fa-solid fa-plus"></i> Add to Watchlist</span>
+                                <span class="watch-text-remove"><i class="fa-solid fa-check"></i> Added to Watchlist</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- ==========================================
+       REAL HD YOUTUBE TRAILER MODALS
+       ========================================== -->
+
+    <!-- Trailer: Interstellar -->
+    <div class="modal trailer-modal-wrap" id="trailer-interstellar">
+        <a href="#modal-interstellar" class="modal-overlay"></a>
+        <div class="trailer-content">
+            <a href="#modal-interstellar" class="modal-close">&times;</a>
+            <div class="video-container">
+                <iframe src="https://www.youtube.com/embed/zSWdZAIBEs4?rel=0&amp;autoplay=1" title="Interstellar - Trailer" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+            </div>
+        </div>
+    </div>
+
+    <!-- Trailer: The Dark Knight -->
+    <div class="modal trailer-modal-wrap" id="trailer-dark-knight">
+        <a href="#modal-dark-knight" class="modal-overlay"></a>
+        <div class="trailer-content">
+            <a href="#modal-dark-knight" class="modal-close">&times;</a>
+            <div class="video-container">
+                <iframe src="https://www.youtube.com/embed/EXeTwQWrcwY?rel=0&amp;autoplay=1" title="The Dark Knight - Trailer" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+            </div>
+        </div>
+    </div>
+
+    <!-- Trailer: Inception -->
+    <div class="modal trailer-modal-wrap" id="trailer-inception">
+        <a href="#modal-inception" class="modal-overlay"></a>
+        <div class="trailer-content">
+            <a href="#modal-inception" class="modal-close">&times;</a>
+            <div class="video-container">
+                <iframe src="https://www.youtube.com/embed/YoHD9XEInc0?rel=0&amp;autoplay=1" title="Inception - Trailer" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+            </div>
+        </div>
+    </div>
+
+    <!-- Trailer: Spirited Away -->
+    <div class="modal trailer-modal-wrap" id="trailer-spirited-away">
+        <a href="#modal-spirited-away" class="modal-overlay"></a>
+        <div class="trailer-content">
+            <a href="#modal-spirited-away" class="modal-close">&times;</a>
+            <div class="video-container">
+                <iframe src="https://www.youtube.com/embed/ByXuk9QqQkk?rel=0&amp;autoplay=1" title="Spirited Away - Trailer" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+            </div>
+        </div>
+    </div>
+
+    <!-- Trailer: Parasite -->
+    <div class="modal trailer-modal-wrap" id="trailer-parasite">
+        <a href="#modal-parasite" class="modal-overlay"></a>
+        <div class="trailer-content">
+            <a href="#modal-parasite" class="modal-close">&times;</a>
+            <div class="video-container">
+                <iframe src="https://www.youtube.com/embed/5xH0HfJHsaY?rel=0&amp;autoplay=1" title="Parasite - Trailer" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+            </div>
+        </div>
+    </div>
+
+    <!-- Trailer: Dune 2 -->
+    <div class="modal trailer-modal-wrap" id="trailer-dune-two">
+        <a href="#modal-dune-two" class="modal-overlay"></a>
+        <div class="trailer-content">
+            <a href="#modal-dune-two" class="modal-close">&times;</a>
+            <div class="video-container">
+                <iframe src="https://www.youtube.com/embed/Way9Dexny3w?rel=0&amp;autoplay=1" title="Dune 2 - Trailer" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+            </div>
+        </div>
+    </div>
+
+    <!-- Trailer: Spider-Man -->
+    <div class="modal trailer-modal-wrap" id="trailer-spider-verse">
+        <a href="#modal-spider-verse" class="modal-overlay"></a>
+        <div class="trailer-content">
+            <a href="#modal-spider-verse" class="modal-close">&times;</a>
+            <div class="video-container">
+                <iframe src="https://www.youtube.com/embed/g4Hbz2jWDdM?rel=0&amp;autoplay=1" title="Spider-Man - Trailer" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+            </div>
+        </div>
+    </div>
+
+    <!-- Trailer: Whiplash -->
+    <div class="modal trailer-modal-wrap" id="trailer-whiplash">
+        <a href="#modal-whiplash" class="modal-overlay"></a>
+        <div class="trailer-content">
+            <a href="#modal-whiplash" class="modal-close">&times;</a>
+            <div class="video-container">
+                <iframe src="https://www.youtube.com/embed/7d_jQyGldEs?rel=0&amp;autoplay=1" title="Whiplash - Trailer" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
